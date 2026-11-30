@@ -43,8 +43,8 @@ Development installation
 
 .. code-block:: none
 
-    git clone https://github.com/computational-quantum-science/jvmc-2.0.git
-    cd jvmc-2.0
+    git clone https://github.com/CoQuS/jvmc.git
+    cd jvmc
     pip install -e ".[dev]"
 
 This also installs the test and documentation tools. Run the tests with ``pytest tests/`` and

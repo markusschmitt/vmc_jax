@@ -9,11 +9,11 @@ This is an impementation of Variational Monte Carlo (VMC) for quantum many-body 
 2. [Installation](#installation)
 3. [Migrating from jVMC 1.x](#migrating-from-jvmc-1x)
 4. [Using jVMC with AI coding agents](#using-jvmc-with-ai-coding-agents)
-5. [Online example](#online-example)
+5. [Examples](#examples)
 6. [Important gotchas](#important-gotchas)
 7. [Citing jVMC](#citing-jvmc)
 
-Please report bugs as well as other issues or suggestions on our [issues page](https://github.com/markusschmitt/vmc_jax/issues).
+Please report bugs as well as other issues or suggestions on our [issues page](https://github.com/CoQuS/jvmc/issues).
 
 ## Documentation
 
@@ -37,14 +37,14 @@ On a cluster where CUDA is already provided (e.g. via an environment module) rat
 
 1. Clone the jVMC repository and check out the development branch:
 
-        git clone https://github.com/markusschmitt/vmc_jax.git
-        cd vmc_jax
+        git clone https://github.com/CoQuS/jvmc.git
+        cd jvmc
 
 2. ``pip``-install the package  
 
         pip install -e ".[dev]"
 
-Test that everything worked, e.g. run 'python -c "import jVMC"' from a place different than ``vmc_jax``.
+Test that everything worked, e.g. run 'python -c "import jVMC"' from a place different than ``jvmc``.
 
 
 ## Migrating from jVMC 1.x
@@ -55,16 +55,28 @@ jVMC 2.0 changes most of the API. See [MIGRATION.md](MIGRATION.md) for what chan
 
 The folder [`skills/jvmc`](skills/jvmc/SKILL.md) is an [Agent Skill](https://agentskills.io) that teaches coding agents how to use jVMC 2.0. Without it, agents tend to write code for the 1.x API. To install it for Claude Code, copy the folder into your skills directory, using the tag of the jVMC version you have installed:
 
-        git clone --depth 1 --branch <version tag> https://github.com/computational-quantum-science/jvmc-2.0.git jvmc-src
+        git clone --depth 1 --branch <version tag> https://github.com/CoQuS/jvmc.git jvmc-src
         cp -r jvmc-src/skills/jvmc ~/.claude/skills/
 
 Use `<your project>/.claude/skills/` instead of `~/.claude/skills/` to enable it for one project only. For other agents, copy the folder into their skills directory.
 
-## Online example
+## Examples
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/markusschmitt/vmc_jax/blob/master/examples/ex0_ground_state_search.ipynb)
+The [`examples`](examples/) folder contains Jupyter notebooks with complete workflows. Each one can be read with its outputs in the [documentation](https://jvmc.readthedocs.io/en/latest/examples.html), or run in Google Colab by clicking its badge (the first cell installs jVMC there). To run them locally, install the packages they use with ``pip install "jVMC[examples]"``.
 
-Click on the badge above to open a notebook that implements an exemplary ground state search in Google Colab.
+| Notebook | Content | |
+|---|---|---|
+| [Ground state search](https://jvmc.readthedocs.io/en/latest/examples/ground_state_search.html) | Minimal end-to-end example: an RBM for the 1D transverse-field Ising model, compared with the exact energy | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/ground_state_search.ipynb) |
+| [Real-time evolution with TDVP](https://jvmc.readthedocs.io/en/latest/examples/unitary_time_evolution.html) | Unitary dynamics of an Ising chain in a transverse and a longitudinal field with the time-dependent variational principle | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/unitary_time_evolution.ipynb) |
+| [Defining a custom network](https://jvmc.readthedocs.io/en/latest/examples/custom_net.html) | Using your own Flax module as a variational wave function, with a complex RBM written from scratch | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/custom_net.ipynb) |
+| [Fermions](https://jvmc.readthedocs.io/en/latest/examples/fermions.html) | Fermionic Hamiltonians: the Fermi-Hubbard model, checked against openfermion, and its ground state | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/fermions.ipynb) |
+| [Infidelity minimisation](https://jvmc.readthedocs.io/en/latest/examples/infidelity_optimization.html) | Fitting a variational state to a target state transformed by an operator | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/infidelity_optimization.ipynb) |
+| [Projected time evolution (ptVMC)](https://jvmc.readthedocs.io/en/latest/examples/projected_time_evolution.html) | Unitary dynamics in which every time step is an infidelity optimization | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/projected_time_evolution.ipynb) |
+| [Ground state of a 2D quantum dot](https://jvmc.readthedocs.io/en/latest/examples/2dho_ground_state_search.html) | Continuous space: electrons in a 2D harmonic trap with a Slater–Jastrow–backflow wave function, compared with full configuration interaction | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/2dho_ground_state_search.ipynb) |
+| [Ground state search with a vision transformer](https://jvmc.readthedocs.io/en/latest/examples/viteritti_vit_ground_state_search.html) | The ViT wave function of Viteritti, Rende and Becca on the 2D transverse-field Ising model | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/viteritti_vit_ground_state_search.ipynb) |
+| [Ground state search with an autoregressive RWKV network](https://jvmc.readthedocs.io/en/latest/examples/rwkv_ground_state_search.html) | An autoregressive RWKV network on the 1D transverse-field Ising model, compared with exact diagonalization | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/rwkv_ground_state_search.ipynb) |
+| [Ground state search with a 2D autoregressive RWKV network](https://jvmc.readthedocs.io/en/latest/examples/rwkv2d_ground_state_search.html) | The 2D RWKV network on the 2D transverse-field Ising model | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/rwkv2d_ground_state_search.ipynb) |
+| [Hubbard model with a hidden Pfaffian ViT](https://jvmc.readthedocs.io/en/latest/examples/hidden_pfaffian_vit_ground_state_search.html) | The 2D Fermi-Hubbard model with a pairing wave function combined with a ViT, a symmetry projection and sampling at fixed particle numbers | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CoQuS/jvmc/blob/master/examples/hidden_pfaffian_vit_ground_state_search.ipynb) |
 
 ## Important gotchas
 ### Out-of-memory issues and batching

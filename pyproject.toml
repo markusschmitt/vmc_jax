@@ -40,8 +40,8 @@ cuda13-local = ["jax[cuda13-local]>=0.10.1", "jaxmg[cuda13-local]"]
 
 [project.urls]
 Documentation = "https://jvmc.readthedocs.io/en/latest/#"
-Repository = "https://github.com/markusschmitt/vmc_jax"
-Issues = "https://github.com/markusschmitt/vmc_jax/issues"
+Repository = "https://github.com/CoQuS/jvmc"
+Issues = "https://github.com/CoQuS/jvmc/issues"
 
 [tool.setuptools.packages.find]
 include = ["jVMC*"]

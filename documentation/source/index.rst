@@ -1,7 +1,7 @@
 `jVMC`: Versatile and performant variational Monte Carlo
 ========================================================
 
-`jVMC <https://github.com/computational-quantum-science/jvmc-2.0>`_ is a Python library for
+`jVMC <https://github.com/CoQuS/jvmc>`_ is a Python library for
 variational Monte Carlo with neural quantum states, built on
 `JAX <https://docs.jax.dev>`_ and `Flax <https://flax.readthedocs.io>`_. It uses automatic
 differentiation and just-in-time compilation, and runs on one or many GPUs without changes to
