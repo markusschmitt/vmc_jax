@@ -5,7 +5,7 @@ and an optimizer), but every component now sits behind its own small interface, 
 by JAX sharding, and the whole API follows PEP 8 naming. Code written for jVMC 1.x does not run
 on 2.0 without changes. This guide lists what changed and how to port a script.
 
-If you use an AI coding agent, the skill in [`skills/jvmc/`](https://github.com/computational-quantum-science/jvmc-2.0/blob/master/skills/jvmc/SKILL.md) gives it the
+If you use an AI coding agent, the skill in [`skills/jvmc/`](https://github.com/CoQuS/jvmc/blob/master/skills/jvmc/SKILL.md) gives it the
 2.0 API, including the table of old names below.
 
 ## Overview
