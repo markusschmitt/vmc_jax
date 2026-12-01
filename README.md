@@ -1,6 +1,6 @@
 [![Documentation Status](https://readthedocs.org/projects/jvmc/badge/?version=latest)](https://jvmc.readthedocs.io/en/latest/?badge=latest)
 [![PyPi version](https://badgen.net/pypi/v/jVMC/)](https://pypi.org/project/jVMC/)
-[![arXiv](https://img.shields.io/badge/arXiv-2108.03409-b31b1b.svg)](https://arxiv.org/abs/2108.03409)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.41541-b31b1b.svg)](https://arxiv.org/abs/2611.41541)
 
 # jVMC
 This is an impementation of Variational Monte Carlo (VMC) for quantum many-body dynamics using the [JAX library](https://jax.readthedocs.io "JAX library") (and [Flax](https://flax.readthedocs.io "FLAX library") on top) to exploit the blessings of automatic differentiation for easy model composition and just-in-time compilation for execution on accelerators.
@@ -84,15 +84,14 @@ Memory requirements grow with increasing network sizes. To avoid out-of-memory i
 
 ## Citing jVMC
 
-If you use the jVMC package for your research, please cite our reference paper [SciPost Phys. Codebases 2 (2022)](https://scipost.org/10.21468/SciPostPhysCodeb.2)
+If you use the jVMC package for your research, please cite our reference paper [arXiv:2611.41541](https://arxiv.org/abs/2611.41541).
 
-        @Article{jVMC,
-                title={{jVMC: Versatile and performant variational Monte Carlo leveraging automated differentiation and GPU acceleration}},
-                author={Markus Schmitt and Moritz Reh},
-                journal={SciPost Phys. Codebases},
-                pages={2},
-                year={2022},
-                publisher={SciPost},
-                doi={10.21468/SciPostPhysCodeb.2},
-                url={https://scipost.org/10.21468/SciPostPhysCodeb.2},
+        @misc{solinas2026jvmc20modularscalable,
+                title={jVMC 2.0: A modular and scalable library for neural quantum states},
+                author={Massimo Solinas and Sven Benjamin Kožić and Wladislaw Krinitsin and Jonas B. Rigo and Noe Salmeron and Markus Schmitt},
+                year={2026},
+                eprint={2611.41541},
+                archivePrefix={arXiv},
+                primaryClass={quant-ph},
+                url={https://arxiv.org/abs/2611.41541},
         }
